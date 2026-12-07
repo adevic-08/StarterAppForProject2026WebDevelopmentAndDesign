@@ -7,6 +7,8 @@
         {{> _nav}}
         {{{body}}}
         {{> _footer}}
+        {{!-- Bootstrap JS bundle (includes Popper): needed for the navbar toggler and the carousel --}}
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
         {{!-- loaded on every page so the cart count in the nav is always up to date --}}
         <script src="/js/cart.js"></script>
     </body>
