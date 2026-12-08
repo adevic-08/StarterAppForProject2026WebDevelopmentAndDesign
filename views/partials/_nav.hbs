@@ -1,19 +1,31 @@
-
 <nav class="navbar navbar-expand-lg bg-body-tertiary">
-       <div class="container">
-    <a class="navbar-brand" href="/">Vivets Clothes</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-  <span class="navbar-toggler-icon"></span>
-</button>
-<div class="collapse navbar-collapse" id="mainNav">
-     <ul class="navbar-nav ms-auto">
-          <li ><a  class=' nav-link{{#if state.home}}active{{/if}}' href='/'>Home</a></li>     
-          <li><a class='nav-link{{#if state.shop}}active{{/if}}' href='/shop'>Shop</a></li>
-          <li><a class='nav-link{{#if state.contact}}active{{/if}}' href='/contact'>Contact</a></li>
-          {{!-- cart.js puts the number of items into data-cart-count --}}
-          <li><a class='nav-link{{#if state.cart}}active{{/if}}' href='/cart'>Cart (<span data-cart-count>0</span>)</a></li>
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="/images/Logo_alone.png" alt="" width="40" height="40" class="me-2">
+      Vivets Clothes
+    </a>
 
-     </ul>
-</div>
-       </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+      aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link {{#if state.home}}active{{/if}}" {{#if state.home}}aria-current="page"{{/if}} href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {{#if state.shop}}active{{/if}}" {{#if state.shop}}aria-current="page"{{/if}} href="/shop">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {{#if state.contact}}active{{/if}}" {{#if state.contact}}aria-current="page"{{/if}} href="/contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          {{!-- cart.js puts the number of items into data-cart-count --}}
+          <a class="nav-link {{#if state.cart}}active{{/if}}" {{#if state.cart}}aria-current="page"{{/if}} href="/cart">Cart (<span data-cart-count>0</span>)</a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </nav>
