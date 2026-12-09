@@ -1,5 +1,15 @@
 <main>
-    <h1>Vivets Clothes</h1>
-    <p>Welcome to the home page of our application!</p>
-    
+    {{!-- full-screen hero: the photo is a CSS background (see .hero in styles.css) --}}
+    <section class="hero d-flex align-items-center">
+        <div class="container">
+            <div class="row">
+                {{!-- full width on phones; on large screens it moves to the right half, over the empty wall --}}
+                <div class="col-12 col-lg-6 offset-lg-6 text-center">
+                    <h1 class="display-3 fw-bold">Vivets Clothes</h1>
+                    <p class="lead">Everyday basics and streetwear, made simple.</p>
+                    <a href="/shop" class="btn btn-dark btn-lg">Shop now</a>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>

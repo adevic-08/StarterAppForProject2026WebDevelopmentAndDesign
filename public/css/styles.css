@@ -1,36 +1,15 @@
-html,
-body {
-    width: 90%;
-    margin: 0 auto;
-    padding: 0px;
+/* Home page hero: full-width photo behind the shop name */
+.hero {
+    min-height: 80vh;
+    background-image: url('/images/hero-bg.webp');
+    background-size: cover;
+    /* on phones and tablets, show the empty wall on the right so the text is easy to read */
+    background-position: right center;
 }
 
-nav ul {
-    list-style: none;
-    padding-left: 0;
+/* large screens (992px and up, same as Bootstrap's lg): show the whole photo, model on the left */
+@media (min-width: 992px) {
+    .hero {
+        background-position: center;
+    }
 }
-
-nav li {
-    display: inline;
-
-}
-
-.active {
-    color: white;
-    background-color: green;
-    padding: 0.5em;
-}
-
-nav ul li a:hover {
-    color: white;
-    background-color: rgb(100, 0, 27);
-}
-
-p {
-    color: blue;
-}
-
-
-
-
-
