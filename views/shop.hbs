@@ -1,16 +1,27 @@
-
 <main>
-  <h1>Shop</h1>
+  <div class="container py-4">
+    <h1>Shop</h1>
 
-  {{#each products}}
-    <article>
-      <img src="{{image}}" alt="{{alt}}" width="300">
-      <h2>{{name}}</h2>
-      <p>Product ID: {{id}}</p>
-      <p>Category: {{category}}</p>
-{{!-- note euro is a helper function that formats the price as a euro currency string --}}
-      <p>Price: {{euro price}}</p>
-      <button type="button" data-add-to-cart="{{id}}">Add to cart</button>
-    </article>
-  {{/each}}
+    {{!-- the row opens once; the loop makes one column per product --}}
+    <div class="row g-4">
+      {{#each products}}
+        {{!-- 1 card per row on phones, 2 from 768px (md), 3 from 992px (lg) --}}
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img src="{{image}}" alt="{{alt}}" class="card-img-top img-fluid" width="1000" height="1000" loading="lazy">
+            <div class="card-body">
+              <h2 class="card-title h5">{{name}}</h2>
+              <p class="text-muted">{{category}}</p>
+              {{!-- euro is a helper in app.js that formats the price, e.g. €39.99 --}}
+              <p class="fw-bold">{{euro price}}</p>
+              <a href="/product/{{id}}" class="btn btn-outline-dark">View details</a>
+              <button type="button" class="btn btn-dark" data-add-to-cart="{{id}}">Add to cart</button>
+              {{!-- cart.js writes "Added ... to your cart" here; aria-live makes screen readers read it out --}}
+              <p class="mt-2 mb-0" data-cart-message aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      {{/each}}
+    </div>
+  </div>
 </main>
