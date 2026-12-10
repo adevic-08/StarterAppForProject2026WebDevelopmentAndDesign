@@ -1,7 +1,44 @@
 <main>
-    <h1>Contact</h1>
-    <p>This is content on the contact page. 
-        This will be replaced with your own content when you create your contact page.
+  <div class="container py-5">
+    <h1>Contact Us</h1>
 
+    <div class="row g-5">
+      <div class="col-12 col-lg-6">
+        {{!-- "sent" is only true after the form is posted (see app.post('/contact') in app.js) --}}
+        {{#if sent}}
+          <p class="alert alert-success">Thanks for your message! We will get back to you soon.</p>
+        {{/if}}
+
+        <form action="/contact" method="post">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-control" autocomplete="name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-accent">Send message</button>
+        </form>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <h2 class="h4">Visit our shop</h2>
+        <p>Vivets Clothes<br>12 O'Connell Street<br>Sligo F91 X2Y3</p>
+
+        <h2 class="h4">Opening hours</h2>
+        <p>Monday to Saturday: 10:00 to 18:00<br>Sunday: closed</p>
+
+        <h2 class="h4">Get in touch</h2>
+        <p>
+          Email: <a href="mailto:hello@vivetsclothes.ie" class="link-dark">hello@vivetsclothes.ie</a><br>
+          Phone: <a href="tel:+353711234567" class="link-dark">071 123 4567</a>
         </p>
+      </div>
+    </div>
+  </div>
 </main>

@@ -60,11 +60,17 @@ app.get('/', (req, res) => {
 
 // contact route
 app.get('/contact', (req, res) => {
-    state={contact : true}
-    head={title:"Contact - Week 1"}
-    res.render('contact', { state, head});
-    console.log('contact')
-  });
+  const state = { contact: true };
+  const head = { title: 'Contact - Vivets Clothes' };
+  res.render('contact', { state, head });
+});
+
+// the contact form posts here; show the page again with a thank-you message
+app.post('/contact', (req, res) => {
+  const state = { contact: true };
+  const head = { title: 'Contact - Vivets Clothes' };
+  res.render('contact', { state, head, sent: true });
+});
 
 // about route
 app.get('/about', (req, res) => {
