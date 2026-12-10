@@ -1,10 +1,78 @@
-- install libraries required
-npm install
-- run the server
-node app.js
-## Shop and cart
+# Vivets Clothes
 
-- Products are in `data/products.json`. Edit this file to use your own products and images (put images in `public/images/products/`).
-- `/shop` lists every product, `/product/1` shows one product, `/cart` shows the cart, `/checkout` is yours to design.
-- The cart is saved in the browser's localStorage by `public/js/cart.js`. Any button with `data-add-to-cart="ID"` adds that product.
-- To restyle the cart rows, edit `cartItemHTML()` at the top of `cart.js` or style its class names in your CSS.
+A responsive clothing shop website built with Node.js, Express, Handlebars and Bootstrap 5, for the Web Design and Development 2026 module at ATU Sligo.
+
+Vivets Clothes sells everyday basics and streetwear: hoodies, T-shirts, jeans, jackets, caps and trainers.
+
+## Requirements
+
+- [Node.js](https://nodejs.org/) version 18 or newer (tested with Node 22)
+- An internet connection when viewing the site, because Bootstrap is loaded from the jsDelivr CDN
+
+## How to run it
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/adevic-08/StarterAppForProject2026WebDevelopmentAndDesign
+   ```
+
+2. Go into the project folder:
+
+   ```bash
+   cd StarterAppForProject2026WebDevelopmentAndDesign
+   ```
+
+3. Install the libraries (Express and express-handlebars):
+
+   ```bash
+   npm install
+   ```
+
+4. Start the server:
+
+   ```bash
+   node app.js
+   ```
+
+5. Open <http://localhost:3000> in a browser.
+
+To stop the server, press `Ctrl+C` in the terminal. If you see "Port 3000 is already in use", the app is already running in another terminal.
+
+## Test login
+
+| Email | Password |
+|---|---|
+| `test@vivets.ie` | `Password123` |
+
+## Pages
+
+| URL | Page |
+|---|---|
+| `/` | Home, with a full-width hero image |
+| `/shop` | All six products in a responsive grid |
+| `/product/1` to `/product/6` | One page per product |
+| `/about` | About Us |
+| `/contact` | Contact form, shop address and opening hours |
+| `/cart` | Shopping cart (saved in the browser's localStorage) |
+| `/checkout` | Delivery details and pay on delivery (no card details are ever asked for) |
+| `/login` and `/register` | Login and Register forms |
+
+## Project structure
+
+```
+app.js                 Express server and all routes
+data/products.json     The six products (name, price, image, description)
+public/css/styles.css  Custom CSS (colours, hero, cart quantity box)
+public/js/cart.js      Shopping cart, stored in localStorage
+public/images/         Product and page images
+views/                 Handlebars pages
+views/layouts/         The shared page layout
+views/partials/        Head, navbar and footer used on every page
+```
+
+## Known limitations (prototype)
+
+- Orders, contact messages and new accounts are not saved anywhere, and no emails are sent.
+- Only the test account above can log in, and the login is not remembered between pages (there are no sessions).
+- The test password is stored in plain text in `app.js`. A real site would store hashed passwords in a database.
