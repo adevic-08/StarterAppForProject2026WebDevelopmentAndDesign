@@ -84,10 +84,11 @@ app.get('/login', (req, res) => {
   res.render('login', { state, head });
 });
 
-// the login form posts here. This is a prototype with one test account,
-// so the email and password are simply compared with these two values
-const TEST_EMAIL = 'test@vivets.ie';
-const TEST_PASSWORD = 'Password123';
+// the list of user accounts. It starts with one test account, and the register form adds to it.
+// It is kept in the server's memory (prototype), so new accounts are lost when the server restarts.
+const users = [
+  { name: 'Test User', email: 'test@vivets.ie', password: 'Password123' },
+];
 
 app.post('/login', (req, res) => {
   const state = { login: true };
@@ -95,7 +96,9 @@ app.post('/login', (req, res) => {
   // trim() removes spaces at either end, toLowerCase() makes Test@Vivets.ie match test@vivets.ie
   // (the password is checked exactly, because passwords are case-sensitive)
   const email = req.body.email.trim().toLowerCase();
-  if (email === TEST_EMAIL && req.body.password === TEST_PASSWORD) {
+  // find the account with this email and this exact password (undefined if there is none)
+  const user = users.find((u) => u.email === email && u.password === req.body.password);
+  if (user) {
     res.render('login', { state, head, success: true });
   } else {
     res.render('login', { state, head, error: true });
@@ -109,10 +112,16 @@ app.get('/register', (req, res) => {
   res.render('register', { state, head });
 });
 
-// the register form posts here; nothing is saved (prototype), it just shows a message
+// the register form posts here and adds the new account to the users list
 app.post('/register', (req, res) => {
   const state = { login: true };
   const head = { title: 'Register - Vivets Clothes', description: 'Create a Vivets Clothes account.' };
+  const email = req.body.email.trim().toLowerCase();
+  // only one account per email address
+  if (users.find((u) => u.email === email)) {
+    return res.render('register', { state, head, taken: true });
+  }
+  users.push({ name: req.body.name, email: email, password: req.body.password });
   res.render('register', { state, head, success: true });
 });
 

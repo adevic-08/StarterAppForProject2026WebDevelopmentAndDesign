@@ -73,6 +73,7 @@ views/partials/        Head, navbar and footer used on every page
 
 ## Known limitations (prototype)
 
-- Orders, contact messages and new accounts are not saved anywhere, and no emails are sent.
-- Only the test account above can log in, and the login is not remembered between pages (there are no sessions).
-- The test password is stored in plain text in `app.js`. A real site would store hashed passwords in a database.
+- Orders and contact messages are not saved anywhere, and no emails are sent.
+- Accounts created with the Register form can log in, but they are kept in the server's memory, so they are lost when the server restarts. The test account above is always there.
+- Logging in is not remembered between pages (there are no sessions).
+- Passwords are stored in plain text. A real site would store hashed passwords (for example with bcrypt) in a database.

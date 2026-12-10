@@ -3,9 +3,12 @@
     <div class="col-12 col-md-8 col-lg-5 mx-auto">
       <h1>Register</h1>
 
-      {{!-- success comes from app.post('/register') in app.js --}}
+      {{!-- success and taken come from app.post('/register') in app.js --}}
       {{#if success}}
         <p class="alert alert-success">Your account has been created. You can now <a href="/login" class="alert-link">log in</a>.</p>
+      {{/if}}
+      {{#if taken}}
+        <p class="alert alert-danger">An account with that email already exists. Please <a href="/login" class="alert-link">log in</a> instead.</p>
       {{/if}}
 
       <form action="/register" method="post">
