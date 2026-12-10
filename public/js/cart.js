@@ -188,6 +188,10 @@ document.addEventListener('change', async (event) => {
 });
 
 // when the page first loads
+// on the "order placed" page, empty the cart because the order is finished
+if (document.querySelector('[data-clear-cart]')) {
+  clearCart();
+}
 updateCartCount();
 if (document.getElementById('cart-items')) {
   renderCart();

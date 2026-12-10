@@ -41,6 +41,9 @@ app.set('views',  'views');
 
 app.use(express.static('public'));
 
+// lets routes read form data that was sent with method="post" (it arrives in req.body)
+app.use(express.urlencoded({ extended: false }));
+
 // home page or home route
 app.get('/', (req, res) => {
 
@@ -104,6 +107,15 @@ app.get('/checkout', (req, res) => {
   const state = { cart: true };
   const head = { title: 'Checkout' };
   res.render('checkout', { state, head });
+});
+
+// the checkout form posts here when "Place order" is clicked
+// no payment is taken: the brief says pay on delivery only
+app.post('/checkout', (req, res) => {
+  const head = { title: 'Order placed' };
+  // req.body.fullName is the value of the input with name="fullName"
+  const name = req.body.fullName;
+  res.render('order-confirmed', { head, name });
 });
 
 

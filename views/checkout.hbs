@@ -1,0 +1,56 @@
+<main>
+  <div class="container py-5">
+    <h1>Checkout</h1>
+    <p><a href="/cart" class="link-dark">&larr; Back to cart</a></p>
+
+    {{!-- sends the details to app.post('/checkout') in app.js --}}
+    <form action="/checkout" method="post" class="col-12 col-lg-8">
+      <h2 class="h4 mt-4">Delivery details</h2>
+
+      {{!-- each label's "for" matches its input's "id", so screen readers read the label out --}}
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full name</label>
+        <input type="text" id="fullName" name="fullName" class="form-control" autocomplete="name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone number</label>
+        <input type="tel" id="phone" name="phone" class="form-control" autocomplete="tel" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <input type="text" id="address" name="address" class="form-control" autocomplete="street-address" required>
+      </div>
+
+      {{!-- town and Eircode sit side by side from 768px (md) up --}}
+      <div class="row">
+        <div class="col-12 col-md-8 mb-3">
+          <label for="town" class="form-label">Town / City</label>
+          <input type="text" id="town" name="town" class="form-control" autocomplete="address-level2" required>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+          <label for="eircode" class="form-label">Eircode</label>
+          <input type="text" id="eircode" name="eircode" class="form-control" autocomplete="postal-code" required>
+        </div>
+      </div>
+
+      {{!-- the brief says never ask for card details, so pay on delivery is the only option --}}
+      <fieldset class="mb-4">
+        <legend class="h4 mt-4">Payment</legend>
+        <div class="form-check">
+          <input type="radio" id="payOnDelivery" name="payment" value="delivery" class="form-check-input" checked>
+          <label for="payOnDelivery" class="form-check-label">Pay on delivery (cash or card to the driver)</label>
+        </div>
+        <p class="form-text">We never ask for card details on this website.</p>
+      </fieldset>
+
+      <button type="submit" class="btn btn-accent btn-lg">Place order</button>
+    </form>
+  </div>
+</main>
