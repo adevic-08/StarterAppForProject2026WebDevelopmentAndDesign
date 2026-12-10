@@ -92,7 +92,10 @@ const TEST_PASSWORD = 'Password123';
 app.post('/login', (req, res) => {
   const state = { login: true };
   const head = { title: 'Login - Vivets Clothes', description: 'Log in to your Vivets Clothes account.' };
-  if (req.body.email === TEST_EMAIL && req.body.password === TEST_PASSWORD) {
+  // trim() removes spaces at either end, toLowerCase() makes Test@Vivets.ie match test@vivets.ie
+  // (the password is checked exactly, because passwords are case-sensitive)
+  const email = req.body.email.trim().toLowerCase();
+  if (email === TEST_EMAIL && req.body.password === TEST_PASSWORD) {
     res.render('login', { state, head, success: true });
   } else {
     res.render('login', { state, head, error: true });
