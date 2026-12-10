@@ -22,6 +22,10 @@
           {{!-- minlength="8": the browser will not send the form until the password has at least 8 characters --}}
           <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" minlength="8" aria-describedby="passwordHelp" required>
           <p id="passwordHelp" class="form-text">At least 8 characters.</p>
+          <div class="form-check mt-2">
+            <input type="checkbox" id="showPassword" class="form-check-input" data-toggle-password="password">
+            <label for="showPassword" class="form-check-label">Show password</label>
+          </div>
         </div>
         <button type="submit" class="btn btn-accent">Create account</button>
       </form>
@@ -29,4 +33,6 @@
       <p class="mt-4">Already have an account? <a href="/login" class="link-dark">Log in</a></p>
     </div>
   </div>
+  {{!-- only these pages need the show-password script --}}
+  <script src="/js/password.js"></script>
 </main>

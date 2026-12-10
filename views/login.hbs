@@ -19,6 +19,10 @@
         <div class="mb-3">
           <label for="password" class="form-label">Password</label>
           <input type="password" id="password" name="password" class="form-control" autocomplete="current-password" required>
+          <div class="form-check mt-2">
+            <input type="checkbox" id="showPassword" class="form-check-input" data-toggle-password="password">
+            <label for="showPassword" class="form-check-label">Show password</label>
+          </div>
         </div>
         <button type="submit" class="btn btn-accent">Log in</button>
       </form>
@@ -26,4 +30,6 @@
       <p class="mt-4">Don't have an account? <a href="/register" class="link-dark">Register here</a></p>
     </div>
   </div>
+  {{!-- only these pages need the show-password script --}}
+  <script src="/js/password.js"></script>
 </main>
