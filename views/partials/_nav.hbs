@@ -25,6 +25,9 @@
           <a class="nav-link {{#if state.contact}}active{{/if}}" {{#if state.contact}}aria-current="page"{{/if}} href="/contact">Contact</a>
         </li>
         <li class="nav-item">
+          <a class="nav-link {{#if state.login}}active{{/if}}" {{#if state.login}}aria-current="page"{{/if}} href="/login">Login</a>
+        </li>
+        <li class="nav-item">
           {{!-- cart.js puts the number of items into data-cart-count --}}
           <a class="nav-link {{#if state.cart}}active{{/if}}" {{#if state.cart}}aria-current="page"{{/if}} href="/cart">Cart (<span data-cart-count>0</span>)</a>
         </li>

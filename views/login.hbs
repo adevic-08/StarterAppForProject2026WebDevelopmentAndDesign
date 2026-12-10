@@ -1,0 +1,29 @@
+<main>
+  <div class="container py-5">
+    <div class="col-12 col-md-8 col-lg-5 mx-auto">
+      <h1>Login</h1>
+
+      {{!-- success and error come from app.post('/login') in app.js --}}
+      {{#if success}}
+        <p class="alert alert-success">You are logged in. Welcome back!</p>
+      {{/if}}
+      {{#if error}}
+        <p class="alert alert-danger">Wrong email or password. Please try again.</p>
+      {{/if}}
+
+      <form action="/login" method="post">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" name="password" class="form-control" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-accent">Log in</button>
+      </form>
+
+      <p class="mt-4">Don't have an account? <a href="/register" class="link-dark">Register here</a></p>
+    </div>
+  </div>
+</main>

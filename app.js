@@ -79,6 +79,42 @@ app.get('/about', (req, res) => {
   res.render('about', { state, head });
 });
 
+// login route - shows the login form
+app.get('/login', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'Login - Vivets Clothes' };
+  res.render('login', { state, head });
+});
+
+// the login form posts here. This is a prototype with one test account,
+// so the email and password are simply compared with these two values
+const TEST_EMAIL = 'test@vivets.ie';
+const TEST_PASSWORD = 'Password123';
+
+app.post('/login', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'Login - Vivets Clothes' };
+  if (req.body.email === TEST_EMAIL && req.body.password === TEST_PASSWORD) {
+    res.render('login', { state, head, success: true });
+  } else {
+    res.render('login', { state, head, error: true });
+  }
+});
+
+// register route - shows the register form
+app.get('/register', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'Register - Vivets Clothes' };
+  res.render('register', { state, head });
+});
+
+// the register form posts here; nothing is saved (prototype), it just shows a message
+app.post('/register', (req, res) => {
+  const state = { login: true };
+  const head = { title: 'Register - Vivets Clothes' };
+  res.render('register', { state, head, success: true });
+});
+
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };

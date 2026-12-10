@@ -1,0 +1,32 @@
+<main>
+  <div class="container py-5">
+    <div class="col-12 col-md-8 col-lg-5 mx-auto">
+      <h1>Register</h1>
+
+      {{!-- success comes from app.post('/register') in app.js --}}
+      {{#if success}}
+        <p class="alert alert-success">Your account has been created. You can now <a href="/login" class="alert-link">log in</a>.</p>
+      {{/if}}
+
+      <form action="/register" method="post">
+        <div class="mb-3">
+          <label for="name" class="form-label">Full name</label>
+          <input type="text" id="name" name="name" class="form-control" autocomplete="name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          {{!-- minlength="8": the browser will not send the form until the password has at least 8 characters --}}
+          <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" minlength="8" aria-describedby="passwordHelp" required>
+          <p id="passwordHelp" class="form-text">At least 8 characters.</p>
+        </div>
+        <button type="submit" class="btn btn-accent">Create account</button>
+      </form>
+
+      <p class="mt-4">Already have an account? <a href="/login" class="link-dark">Log in</a></p>
+    </div>
+  </div>
+</main>
