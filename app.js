@@ -66,6 +66,12 @@ app.get('/contact', (req, res) => {
     console.log('contact')
   });
 
+// about route
+app.get('/about', (req, res) => {
+  const state = { about: true };
+  const head = { title: 'About Us - Vivets Clothes' };
+  res.render('about', { state, head });
+});
 
 // shop route - lists every product
 app.get('/shop', (req, res) => {
