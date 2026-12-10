@@ -46,43 +46,41 @@ app.use(express.urlencoded({ extended: false }));
 
 // home page or home route
 app.get('/', (req, res) => {
-
   // set active for navigation
-  state={home:true}
-  // set specifics for <head>
-  head={title: "Home - Week 1"}
-  // pass object to to render in "index"
-  res.render('index', {state, head});
-  // send this to terminal where node app is running
-  console.log('home')
-
+  const state = { home: true };
+  // set specifics for <head>: the title and the meta description used by search engines
+  const head = {
+    title: 'Vivets Clothes - Everyday Basics and Streetwear',
+    description: 'Vivets Clothes sells everyday basics and streetwear: hoodies, T-shirts, jeans, jackets, caps and trainers. Pay on delivery.',
+  };
+  res.render('index', { state, head });
 });
 
 // contact route
 app.get('/contact', (req, res) => {
   const state = { contact: true };
-  const head = { title: 'Contact - Vivets Clothes' };
+  const head = { title: 'Contact - Vivets Clothes', description: 'Contact Vivets Clothes: send us a message, or visit our shop in Sligo. Opening hours, email and phone number.' };
   res.render('contact', { state, head });
 });
 
 // the contact form posts here; show the page again with a thank-you message
 app.post('/contact', (req, res) => {
   const state = { contact: true };
-  const head = { title: 'Contact - Vivets Clothes' };
+  const head = { title: 'Contact - Vivets Clothes', description: 'Contact Vivets Clothes: send us a message, or visit our shop in Sligo. Opening hours, email and phone number.' };
   res.render('contact', { state, head, sent: true });
 });
 
 // about route
 app.get('/about', (req, res) => {
   const state = { about: true };
-  const head = { title: 'About Us - Vivets Clothes' };
+  const head = { title: 'About Us - Vivets Clothes', description: 'About Vivets Clothes, a Sligo clothing shop selling simple, comfortable everyday basics and streetwear at fair prices.' };
   res.render('about', { state, head });
 });
 
 // login route - shows the login form
 app.get('/login', (req, res) => {
   const state = { login: true };
-  const head = { title: 'Login - Vivets Clothes' };
+  const head = { title: 'Login - Vivets Clothes', description: 'Log in to your Vivets Clothes account.' };
   res.render('login', { state, head });
 });
 
@@ -93,7 +91,7 @@ const TEST_PASSWORD = 'Password123';
 
 app.post('/login', (req, res) => {
   const state = { login: true };
-  const head = { title: 'Login - Vivets Clothes' };
+  const head = { title: 'Login - Vivets Clothes', description: 'Log in to your Vivets Clothes account.' };
   if (req.body.email === TEST_EMAIL && req.body.password === TEST_PASSWORD) {
     res.render('login', { state, head, success: true });
   } else {
@@ -104,21 +102,21 @@ app.post('/login', (req, res) => {
 // register route - shows the register form
 app.get('/register', (req, res) => {
   const state = { login: true };
-  const head = { title: 'Register - Vivets Clothes' };
+  const head = { title: 'Register - Vivets Clothes', description: 'Create a Vivets Clothes account.' };
   res.render('register', { state, head });
 });
 
 // the register form posts here; nothing is saved (prototype), it just shows a message
 app.post('/register', (req, res) => {
   const state = { login: true };
-  const head = { title: 'Register - Vivets Clothes' };
+  const head = { title: 'Register - Vivets Clothes', description: 'Create a Vivets Clothes account.' };
   res.render('register', { state, head, success: true });
 });
 
 // shop route - lists every product
 app.get('/shop', (req, res) => {
   const state = { shop: true };
-  const head = { title: 'Shop' };
+  const head = { title: 'Shop - Vivets Clothes', description: 'Shop hoodies, T-shirts, jeans, jackets, caps and trainers at Vivets Clothes. Pay on delivery.' };
   // pass the whole products array to the "shop" view
   // the view loops over it with {{#each products}}
   res.render('shop', { state, head, products });
@@ -132,13 +130,13 @@ app.get('/product/:id', (req, res) => {
 
   // no match - send a 404 page instead
   if (!product) {
-    const head = { title: 'Product not found' };
+    const head = { title: 'Product not found - Vivets Clothes' };
     return res.status(404).render('404', { head });
   }
 
- // const state = { shop: true };
- const state = {}
-  const head = { title: product.name };
+  // a product page is part of the shop, so the Shop link stays highlighted
+  const state = { shop: true };
+  const head = { title: product.name + ' - Vivets Clothes', description: product.description };
   res.render('product', { state, head, product });
 });
 
@@ -146,21 +144,21 @@ app.get('/product/:id', (req, res) => {
 // public/js/cart.js fills it in from localStorage in the browser
 app.get('/cart', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Your cart' };
+  const head = { title: 'Your Cart - Vivets Clothes', description: 'Your Vivets Clothes shopping cart.' };
   res.render('cart', { state, head });
 });
 
 // checkout route - a starting point for your checkout form
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout' };
+  const head = { title: 'Checkout - Vivets Clothes', description: 'Enter your delivery details and pay on delivery.' };
   res.render('checkout', { state, head });
 });
 
 // the checkout form posts here when "Place order" is clicked
 // no payment is taken: the brief says pay on delivery only
 app.post('/checkout', (req, res) => {
-  const head = { title: 'Order placed' };
+  const head = { title: 'Order Placed - Vivets Clothes' };
   // req.body.fullName is the value of the input with name="fullName"
   const name = req.body.fullName;
   res.render('order-confirmed', { head, name });
@@ -176,6 +174,12 @@ app.get('/api/products', (req, res) => {
 });
 
 
+
+// any other URL: show the 404 page (this must come after all the other routes)
+app.use((req, res) => {
+  const head = { title: 'Page not found - Vivets Clothes' };
+  res.status(404).render('404', { head });
+});
 
 // Start the server
 // this code will give an error if the port is already in use,
