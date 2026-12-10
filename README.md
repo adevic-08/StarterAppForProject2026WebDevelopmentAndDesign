@@ -37,6 +37,8 @@ Vivets Clothes sells everyday basics and streetwear: hoodies, T-shirts, jeans, j
 
 5. Open <http://localhost:3000> in a browser.
 
+You can also start it with `npm start`.
+
 To stop the server, press `Ctrl+C` in the terminal. If you see "Port 3000 is already in use", the app is already running in another terminal.
 
 ## Test login
@@ -63,12 +65,21 @@ To stop the server, press `Ctrl+C` in the terminal. If you see "Port 3000 is alr
 ```
 app.js                 Express server and all routes
 data/products.json     The six products (name, price, image, description)
-public/css/styles.css  Custom CSS (colours, hero, cart quantity box)
-public/js/cart.js      Shopping cart, stored in localStorage
-public/images/         Product and page images
+public/css/styles.css  Custom CSS (colours, hero, cart quantity box), minified to styles.min.css
+public/js/cart.js      Shopping cart, stored in localStorage (minified to cart.min.js)
+public/js/password.js  Show-password checkbox (minified to password.min.js)
+public/images/         Product images in 400px and 800px, as JPEG and WebP
 views/                 Handlebars pages
 views/layouts/         The shared page layout
 views/partials/        Head, navbar and footer used on every page
+```
+
+## Editing the CSS or JavaScript
+
+The pages load minified copies of my CSS and JavaScript (`styles.min.css`, `cart.min.js` and `password.min.js`). After editing `public/css/styles.css`, `public/js/cart.js` or `public/js/password.js`, run this to rebuild the minified files:
+
+```bash
+npm run build
 ```
 
 ## Known limitations (prototype)

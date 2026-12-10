@@ -5,7 +5,8 @@
     "category": "Tops",
     "description": "Heavyweight cotton-blend hoodie with a relaxed, oversized fit, kangaroo pocket and drawstring hood.",
     "price": 39.99,
-    "image": "/images/hoodie.jpg",
+    "image": "/images/hoodie-400.jpg",
+    "imageBase": "/images/hoodie",
     "alt": "Black oversized hoodie laid flat on an off-white background"
   },
   {
@@ -14,7 +15,8 @@
     "category": "Tops",
     "description": "Soft 100% cotton crew-neck tee with a classic regular fit. An everyday basic that goes with everything.",
     "price": 14.99,
-    "image": "/images/tshirt.jpg",
+    "image": "/images/tshirt-400.jpg",
+    "imageBase": "/images/tshirt",
     "alt": "Plain white crew-neck T-shirt on an off-white background"
   },
   {
@@ -23,7 +25,8 @@
     "category": "Bottoms",
     "description": "Dark indigo denim jeans with a straight leg, mid rise and a little stretch for comfort.",
     "price": 34.99,
-    "image": "/images/jeans.jpg",
+    "image": "/images/jeans-400.jpg",
+    "imageBase": "/images/jeans",
     "alt": "Folded dark blue straight-leg jeans on an off-white background"
   },
   {
@@ -32,7 +35,8 @@
     "category": "Outerwear",
     "description": "Lightweight grey bomber jacket with a ribbed collar, cuffs and hem, and a full-length zip.",
     "price": 49.99,
-    "image": "/images/jacket.jpg",
+    "image": "/images/jacket-400.jpg",
+    "imageBase": "/images/jacket",
     "alt": "Grey bomber jacket with ribbed collar on an off-white background"
   },
   {
@@ -41,7 +45,8 @@
     "category": "Accessories",
     "description": "Six-panel cotton baseball cap with a curved peak and an adjustable strap at the back.",
     "price": 12.99,
-    "image": "/images/cap.jpg",
+    "image": "/images/cap-400.jpg",
+    "imageBase": "/images/cap",
     "alt": "Black baseball cap with curved peak on an off-white background"
   },
   {
@@ -50,7 +55,8 @@
     "category": "Footwear",
     "description": "Minimal white leather low-top trainers with a cushioned insole and a rubber cupsole.",
     "price": 44.99,
-    "image": "/images/trainers.jpg",
+    "image": "/images/trainers-400.jpg",
+    "imageBase": "/images/trainers",
     "alt": "Pair of white leather low-top trainers on an off-white background"
   }
 ]

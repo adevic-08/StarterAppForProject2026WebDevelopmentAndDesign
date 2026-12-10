@@ -5,7 +5,14 @@
     {{!-- the article is the row: image column on the left, details column on the right (stacked on phones) --}}
     <article class="row g-5 align-items-center mt-2">
       <div class="col-12 col-lg-6">
-        <img src="{{product.image}}" alt="{{product.alt}}" class="img-fluid rounded shadow-sm" width="1000" height="1000">
+        {{!-- WebP with a JPEG fallback; half the screen wide from 992px (col-lg-6), full width below --}}
+        <picture>
+          <source type="image/webp" srcset="{{product.imageBase}}-400.webp 400w, {{product.imageBase}}-800.webp 800w"
+                  sizes="(min-width: 992px) 50vw, 100vw">
+          <img src="{{product.imageBase}}-800.jpg" srcset="{{product.imageBase}}-400.jpg 400w, {{product.imageBase}}-800.jpg 800w"
+               sizes="(min-width: 992px) 50vw, 100vw"
+               alt="{{product.alt}}" class="img-fluid rounded shadow-sm" width="800" height="800">
+        </picture>
       </div>
 
       <div class="col-12 col-lg-6">

@@ -1,6 +1,14 @@
 {
+  "scripts": {
+    "start": "node app.js",
+    "build": "cleancss -o public/css/styles.min.css public/css/styles.css && terser public/js/cart.js -c -m -o public/js/cart.min.js && terser public/js/password.js -c -m -o public/js/password.min.js"
+  },
   "dependencies": {
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "terser": "^5.51.4"
   }
 }

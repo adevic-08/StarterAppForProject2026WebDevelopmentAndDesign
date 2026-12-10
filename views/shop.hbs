@@ -8,7 +8,16 @@
         {{!-- 1 card per row on phones, 2 from 768px (md), 3 from 992px (lg) --}}
         <div class="col-12 col-md-6 col-lg-4">
           <article class="card h-100">
-            <img src="{{image}}" alt="{{alt}}" class="card-img-top img-fluid" width="1000" height="1000" loading="lazy">
+            {{!-- <picture>: browsers that support WebP use the smaller .webp files, others fall back to the .jpg in <img>.
+                  srcset lists a 400px and an 800px version; sizes tells the browser how wide the image is shown
+                  (a third of the screen from 992px, half from 768px, full width on phones) so it downloads the smallest one that is sharp enough --}}
+            <picture>
+              <source type="image/webp" srcset="{{imageBase}}-400.webp 400w, {{imageBase}}-800.webp 800w"
+                      sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw">
+              <img src="{{imageBase}}-800.jpg" srcset="{{imageBase}}-400.jpg 400w, {{imageBase}}-800.jpg 800w"
+                   sizes="(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw"
+                   alt="{{alt}}" class="card-img-top img-fluid" width="800" height="800" loading="lazy">
+            </picture>
             <div class="card-body">
               <h2 class="card-title h5">{{name}}</h2>
               <p class="text-muted">{{category}}</p>
